@@ -198,6 +198,13 @@ def childhood : Blocker :=
     31 October 2026, and which the text mirror records as not held: whether the child of a parent \
     who became Cuban by naturalisation had to show that they had no other citizenship"
 
+/-- What the law on the civil registry said of the loss of citizenship. -/
+def losing : Blocker :=
+  .gap "the Ley 51 of 15 July 1985, 'Del Registro del Estado Civil', on the entry of the loss of \
+    Cuban citizenship, so far as it was in force from 13 July 1992 to 31 October 2026, and which \
+    the text mirror does not hold: whether it has a Cuban with another citizenship since birth \
+    lose the Cuban one, or choose between the two"
+
 /-- Until 9 April 2019, whether another citizenship held from birth could be kept. -/
 def admitted : Blocker :=
   .human c32 "No se admitirá la doble ciudadanía."
@@ -217,7 +224,7 @@ def causes : Blocker :=
     the law, and the law held for those days is article 33 of the Decreto 358 of 1944. It can be \
     read as the list of causes: it names one who accepted another citizenship and the naturalised \
     Cuban with two, so this person keeps both. Or it can be read as a procedure for causes that \
-    the Constitution of 1940 set, and then no law in force listed the causes, and no written rule \
+    the Constitution of 1940 set, and then no law held listed the causes, and no written rule read \
     says whether this person has to choose."
 
 /-- Until 31 October 2026, whether a Cuban by naturalisation could keep the citizenship they had
@@ -243,7 +250,7 @@ def spouse1992 : Exception Local Answer :=
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .determined true [r8b]
-          fromBirth := .undetermined [admitted] }
+          fromBirth := .undetermined [admitted, losing] }
         [c32, r8b] }
 
 /-- Until 9 April 2019, the child of a parent who became Cuban by naturalisation. -/
@@ -257,7 +264,7 @@ def child1992 : Exception Local Answer :=
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .undetermined [childhood, renouncing]
-          fromBirth := .undetermined [admitted] }
+          fromBirth := .undetermined [admitted, losing] }
         [c32, r8g] }
 
 /-- Until 9 April 2019, a Cuban by naturalisation with a citizenship from birth. -/
@@ -271,7 +278,7 @@ def naturalised1992 : Exception Local Answer :=
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .undetermined [renouncing]
-          fromBirth := .undetermined [kept] }
+          fromBirth := .undetermined [kept, losing] }
         [c32, r33] }
 
 /-- From 13 July 1992 to 9 April 2019: the Constitution of 1976 takes the citizenship of one who
@@ -288,7 +295,7 @@ def underOldConstitution : Rule Local Answer :=
           .determined
             { acquiring := .determined .loses [c32]
               naturalising := .undetermined [renouncing]
-              fromBirth := .undetermined [admitted] }
+              fromBirth := .undetermined [admitted, losing] }
             [c32] }
     exceptions := [spouse1992, child1992, naturalised1992] }
 
@@ -304,7 +311,7 @@ def spouse2019 : Exception Local Answer :=
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .determined true [c35, r8b]
-          fromBirth := .undetermined [causes] }
+          fromBirth := .undetermined [causes, losing] }
         [c36, c35, r8b] }
 
 /-- From 10 April 2019 to 31 October 2026, the child of a parent who became Cuban by naturalisation.
@@ -319,7 +326,7 @@ def child2019 : Exception Local Answer :=
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .undetermined [childhood, renouncing]
-          fromBirth := .undetermined [causes] }
+          fromBirth := .undetermined [causes, losing] }
         [c36, r8g] }
 
 /-- From 10 April 2019 to 31 October 2026, a Cuban by naturalisation with a citizenship from birth.
@@ -334,7 +341,7 @@ def naturalised2019 : Exception Local Answer :=
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .undetermined [renouncing]
-          fromBirth := .undetermined [kept] }
+          fromBirth := .undetermined [kept, losing] }
         [c36, r33] }
 
 /-- From 10 April 2019 to 31 October 2026: the Constitution keeps the citizenship of one who
@@ -351,7 +358,7 @@ def underConstitution : Rule Local Answer :=
           .determined
             { acquiring := .determined .keeps [c36]
               naturalising := .undetermined [renouncing]
-              fromBirth := .undetermined [causes] }
+              fromBirth := .undetermined [causes, losing] }
             [c36] }
     exceptions := [spouse2019, child2019, naturalised2019] }
 

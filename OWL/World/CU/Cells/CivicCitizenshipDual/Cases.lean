@@ -36,7 +36,7 @@ theorem citizen_loses_under_the_constitution_of_1976 :
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .undetermined [renouncing]
-          fromBirth := .undetermined [admitted] }
+          fromBirth := .undetermined [admitted, losing] }
         [c32] ∧
     (cell.standard last).1 = "lost-under-the-constitution-of-1976" ∧
     ((cell.standard last).2.map (·.acquiring)).value? = some (.determined .loses [c32]) := by
@@ -82,8 +82,8 @@ theorem naturalising_waits_for_the_registry_law :
 
 /-- Until 31 October 2026 another citizenship held from birth is left to a person. -/
 theorem from_birth_is_left_to_a_person :
-    ((cell.standard opening).2.map (·.fromBirth)).value? = some (.undetermined [causes]) ∧
-    ((cell.standard eve).2.map (·.fromBirth)).value? = some (.undetermined [causes]) := by
+    ((cell.standard opening).2.map (·.fromBirth)).value? = some (.undetermined [causes, losing]) ∧
+    ((cell.standard eve).2.map (·.fromBirth)).value? = some (.undetermined [causes, losing]) := by
   and_intros <;> rfl
 
 /-- The husband or wife of a Cuban had to give up the other citizenship first, under both
@@ -94,7 +94,7 @@ theorem spouse_had_to_renounce :
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .determined true [r8b]
-          fromBirth := .undetermined [admitted] }
+          fromBirth := .undetermined [admitted, losing] }
         [c32, r8b] ∧
     (cell.fire last { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
     (cell.fire opening { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
@@ -102,7 +102,7 @@ theorem spouse_had_to_renounce :
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .determined true [c35, r8b]
-          fromBirth := .undetermined [causes] }
+          fromBirth := .undetermined [causes, losing] }
         [c36, c35, r8b] ∧
     (cell.fire eve { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
     (cell.fire lawDay { standing := .spouse }).1 = "kept-by-the-citizenship-law" ∧
@@ -118,14 +118,14 @@ theorem child_of_a_naturalised_parent :
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .undetermined [childhood, renouncing]
-          fromBirth := .undetermined [admitted] }
+          fromBirth := .undetermined [admitted, losing] }
         [c32, r8g] ∧
     (cell.fire eve { standing := .child }).1 = "child-of-a-naturalised-parent" ∧
     (cell.fire eve { standing := .child }).2 =
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .undetermined [childhood, renouncing]
-          fromBirth := .undetermined [causes] }
+          fromBirth := .undetermined [causes, losing] }
         [c36, r8g] ∧
     (cell.fire lawDay { standing := .child }).1 = "kept-by-the-citizenship-law" := by
   and_intros <;> rfl
@@ -138,14 +138,14 @@ theorem naturalised_citizen :
       .determined
         { acquiring := .determined .loses [c32]
           naturalising := .undetermined [renouncing]
-          fromBirth := .undetermined [kept] }
+          fromBirth := .undetermined [kept, losing] }
         [c32, r33] ∧
     (cell.fire eve { standing := .naturalised }).1 = "naturalised-citizen" ∧
     (cell.fire eve { standing := .naturalised }).2 =
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .undetermined [renouncing]
-          fromBirth := .undetermined [kept] }
+          fromBirth := .undetermined [kept, losing] }
         [c36, r33] ∧
     (cell.fire lawDay { standing := .naturalised }).1 = "kept-by-the-citizenship-law" := by
   and_intros <;> rfl
@@ -168,10 +168,10 @@ theorem law_starts_on_the_first_of_november :
     (cell.standard { year := 2026, month := 11, day := 1 }).1 = "kept-by-the-citizenship-law" := by
   and_intros <;> rfl
 
-/-- A gap and an open point stand in the way until 31 October 2026, and nothing from the day
+/-- Two gaps and an open point stand in the way until 31 October 2026, and nothing from the day
 after. -/
 theorem blockers_end_with_the_law :
-    blockersOf (cell.standard eve).2 = [renouncing, causes] ∧
+    blockersOf (cell.standard eve).2 = [renouncing, causes, losing] ∧
     blockersOf (cell.standard lawDay).2 = [] := by
   and_intros <;> rfl
 
